@@ -728,6 +728,9 @@ function applyFlatWarp(): void {
 function attachRasterLayer(): void {
     if (!host || !quad || !overlayCanvas) return;
     const map = host.map;
+    // No style while the WebGL context is lost or a style is loading, and 'style.load' brings us back. Adding anyway
+    // makes MapLibre create an empty style, which loses the basemap and runs this again inside itself
+    if (!map.getStyle()) return;
     if (map.getLayer(LAYER_ID)) map.removeLayer(LAYER_ID);
     if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID);
     // Canvas source reads pixels in-process. Image/data/blob URLs are blocked by
